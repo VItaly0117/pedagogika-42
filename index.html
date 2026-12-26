@@ -27,8 +27,6 @@ html{background:#fff}
 body{margin:0;color:var(--ink);font:400 17px/1.47 Onest,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:-10vh 0;z-index:-1;pointer-events:none;background:
 radial-gradient(60vmax 44vmax at 105% 4%,#ffd9ea 0,#ffd9ea00 70%),radial-gradient(56vmax 46vmax at -12% 34%,#d5e9ff 0,#d5e9ff00 70%),radial-gradient(54vmax 44vmax at 108% 74%,#dcf5e6 0,#dcf5e600 70%),radial-gradient(50vmax 40vmax at 0 104%,#fff0c9 0,#fff0c900 70%),#fff}
-#app{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(122px + env(safe-area-inset-bottom))}
-#app.tall{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 h1{font:600 33px/1.12 var(--disp);letter-spacing:-.045em;margin:0;text-wrap:balance}
 h1.q{font:700 22px/1.3 Onest,-apple-system,sans-serif;letter-spacing:-.015em;text-wrap:pretty}
 h1:focus{outline:none}
@@ -86,8 +84,6 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .s3 span{position:absolute;right:-1px;bottom:-1px;font-size:13px;line-height:1;padding:3px 5px;border-radius:9px;background:#ffffffeb}
 .leg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin:14px 6px 0;padding:0;list-style:none;font-size:15px;color:var(--mut)}
 .leg b{color:var(--ink)}
-.how{margin:0;padding:14px 18px 14px 40px}
-.how li{padding:4px 0}
 .box{padding:14px 18px}
 .box>:last-child{margin-bottom:0}
 .find{position:relative}
@@ -121,7 +117,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .ans div+div{border-top:1px solid var(--sep)}
 .ans dt{font-weight:600}
 .ans dd{margin:2px 0 0;color:#3a3a40}
-.ans .hid dt{height:25px;width:var(--w);border-radius:9px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 45%,#fff),color-mix(in srgb,var(--c) 75%,#fff));filter:blur(3px)}
+.ans .old dt{height:25px;width:var(--w);border-radius:9px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 45%,#fff),color-mix(in srgb,var(--c) 75%,#fff));filter:blur(3px)}
 .hook{margin:12px 0 0;background:linear-gradient(160deg,#fff8d6,#ffeb9a);font-size:19px;line-height:1.42;font-weight:500}
 .hook b,.warn b{display:block;font-size:15px;margin-bottom:3px}
 .words{margin:0}
@@ -132,14 +128,6 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .warn{margin:12px 0 0;background:linear-gradient(160deg,#fff,#ffe9ec)}
 .warn b{color:var(--red)}
 textarea{display:block;width:100%;min-height:104px;border:0;background:none;padding:14px 18px;resize:vertical;field-sizing:content;line-height:1.47}
-.pn{display:grid;gap:0;margin-top:24px}
-.bar.bar{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(calc(100% - 24px),420px);border-radius:34px;padding:5px;display:flex}
-.bar>*{flex:1;min-height:56px;border-radius:29px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;line-height:1.1;font-weight:600;text-decoration:none}
-.bar [aria-current]{color:var(--blue);background:#7676801f}
-.bar.dock{display:block;padding:9px;width:min(calc(100% - 20px),560px);border-radius:36px}
-.bar.dock>*{display:flex;flex-direction:row;gap:8px;min-height:0;font-size:17px;border-radius:0;width:100%}
-.dock p{justify-content:center;margin:0;padding:2px 0 8px;color:var(--ink)}
-.dock .btn{padding:6px 8px;min-height:52px}
 body:has(textarea:focus) .bar{display:none}
 .opts{display:grid;gap:10px;margin:0 0 18px}
 .opt{min-height:56px;padding:13px 18px;border-radius:20px;text-align:left;line-height:1.35;width:100%}
@@ -151,10 +139,75 @@ body:has(textarea:focus) .bar{display:none}
 .haul i{width:62px;height:62px;filter:drop-shadow(0 2px 3px #46609640)}
 .isl{position:fixed;z-index:9;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:12px;height:62px;padding:0 24px 0 12px;border-radius:31px;background:#000;color:#fff;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 10px 30px #0000004d}
 .isl i{width:44px;height:44px}
+.top a{width:auto;padding:0 18px 0 12px;display:flex;align-items:center;gap:4px;font-weight:600;font-size:16px}
+.top a svg{width:22px;height:22px}
+.nav{display:flex!important;align-items:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.nav a.nav-b{padding:0;width:44px;height:46px;justify-content:center;display:flex}
+.nav a.off{opacity:.25;pointer-events:none}
+.top .cnt{padding:0 16px}
+.steps{display:flex;gap:6px;margin:0 0 18px}
+.steps button{flex:1;display:grid;gap:7px;padding:4px 0 6px;min-height:44px;font-size:15px;font-weight:600;color:var(--mut);text-align:left}
+.steps button::before{content:"";height:6px;border-radius:3px;background:#76768029;transition:background .3s}
+.steps .on{color:var(--ink)}
+.steps .on::before{background:#0a74f0}
+.steps .was::before{background:#0a74f066}
+.prog{height:6px;border-radius:3px;background:#76768029;margin:0 0 20px;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:3px;background:#0a74f0;transition:width .5s cubic-bezier(.2,.9,.25,1)}
+.ans .key{display:block;width:100%;text-align:left;font-weight:600;min-height:52px;padding:12px 16px 13px 0;transition:filter .35s}
+.ans .key.hid{filter:blur(7px);color:color-mix(in srgb,var(--c) 45%,#1c1c1e);user-select:none;-webkit-user-select:none}
+.ans .k{padding:0}
+.go{padding:18px;border-radius:28px}
+.go b.t{display:block;font:600 19px/1.3 var(--disp);letter-spacing:-.035em;margin:0 0 6px}
+.go p{margin:0 0 16px}
+.go .seg{margin:0 0 14px}
+.go .lnk{display:flex;justify-content:center;width:100%;margin:4px 0 -8px}
+.go.tk{position:relative;overflow:hidden}
+.go.tk p{padding-right:84px}
+.go.tk>i{position:absolute;right:12px;top:14px;width:78px;height:78px;transform:rotate(9deg)}
+.pair{display:flex;gap:26px;margin:0 0 16px}
+.pair div{display:flex;align-items:baseline;gap:8px;color:var(--mut)}
+.pair strong{font:600 38px/1.1 var(--disp);letter-spacing:-.06em;color:var(--ink)}
+.leg i{display:inline-block;width:17px;height:17px;vertical-align:-3px;margin-right:6px;border-radius:6px}
+.leg .l0{background:#cfe6ff}.leg .l1{box-shadow:inset 0 0 0 2.5px var(--red)}.leg .l2 svg{opacity:.4}
+.leg{justify-content:flex-start;gap:8px 20px}
+details.card{padding:0 18px}
+details.card+details.card{margin-top:10px}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:54px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:18px!important;height:18px!important;color:#8a8a92;transition:transform .25s}
+details[open] summary svg{transform:rotate(90deg)}
+.pg{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(var(--bar,80px) + 40px + env(safe-area-inset-bottom))}
+html,body{overflow-x:clip}
+.ghost{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.ghost>div{position:absolute}
+.bar.bar{position:fixed;z-index:5;left:0;right:0;margin:0 auto;transform:none;bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),480px);border-radius:34px;padding:5px;display:block}
+.act{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.9,.25,1)}
+.act.on{grid-template-rows:1fr}
+.act>div{overflow:hidden;visibility:hidden;transition:visibility .38s}
+.act.on>div{visibility:visible}
+.act .in{padding:5px 5px 11px}
+.act p{margin:0;padding:4px 0 9px;text-align:center;font-weight:600}
+.act .row{gap:8px}
+.act .btn{min-height:52px;padding:6px 8px;flex-direction:column;line-height:1.2;box-shadow:var(--edge),0 2px 7px #46609629,0 0 0 .5px #46609633}
+.act .btn.pri{box-shadow:inset 0 1px 0 #ffffff8c,inset 0 -1px 1px #00388055,0 2px 7px #0066e04d}
+.act small{font-size:13px;font-weight:500;opacity:.85}
+.tabs{position:relative;display:flex}
+.tabs button{position:relative;flex:1;min-height:54px;border-radius:29px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;line-height:1.1;font-weight:600;transition:color .25s}
+.tabs [aria-current]{color:var(--blue)}
+.pill{position:absolute;left:0;top:0;bottom:0;width:25%;border-radius:29px;background:linear-gradient(160deg,#ffffffd9,#dfeafcb3);box-shadow:var(--edge),0 2px 10px #46609633,0 0 0 .5px #46609626;transform:translateX(calc(var(--tab,0)*100%))}
+@media (prefers-reduced-motion:no-preference){
+.pill{transition:transform .5s cubic-bezier(.3,1.3,.45,1)}
+.pill.mv{animation:sq .5s ease-out}
+.tabs [aria-current] svg{animation:tp .45s .08s cubic-bezier(.3,1.7,.5,1)}
+body::before{transition:transform .7s cubic-bezier(.2,.8,.25,1)}
+@keyframes sq{40%{scale:1.14 .9}}
+@keyframes tp{from{transform:scale(.78)}}}
+body::before{inset:-10vh -14vw!important;transform:translateX(calc(var(--tab,0)*-3vw))}
+@media (max-width:350px){.tabs button{font-size:13px}.top a{padding-right:14px}.pair{gap:16px}}
 @media (hover:hover){.lnk:hover{text-decoration:underline}.btn:not(:disabled):hover,.opt:not(:disabled):hover{filter:brightness(1.03) saturate(1.1)}}
 @media (prefers-reduced-transparency:reduce){.glass{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:no-preference){
-.btn,.cell,.opt,.bar>*,.step button{transition:transform .18s}
+.btn,.cell,.opt,.step button{transition:transform .18s}
 .btn:active:not(:disabled),.cell:active,.opt:active:not(:disabled){transform:scale(.96)}
 .isl{animation:isl .55s cubic-bezier(.3,1.4,.5,1) both,islo .25s 1.7s ease-in forwards}
 .isl i{animation:slap .5s .18s cubic-bezier(.3,1.6,.5,1) both}
@@ -166,7 +219,7 @@ body:has(textarea:focus) .bar{display:none}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
-<main id="app"><h1>Педагогіка</h1></main>
+<main id="app" class="pg"><h1>Педагогіка</h1></main>
 <div id="dock"></div>
 <script>
 {
@@ -190,7 +243,7 @@ document.getElementById("defs").innerHTML=ST.map(([a,b],i)=>`<symbol id="s${i+1}
 const stk=(b,deg=0)=>`<i aria-hidden="true"${deg?` style="transform:rotate(${deg}deg)"`:""}><svg class="st"><use href="#s${b}"/></svg></i>`;
 
 const ic=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const I={album:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',find:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',learn:'<path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/>',test:'<circle cx="12" cy="12" r="8.500"/><path d="M8.500 12.200l2.500 2.500 4.700-5.200"/>',back:'<path d="M15 5l-7 7 7 7"/>',go:'<path d="M9 5l7 7-7 7"/>'};
+const I={home:'<path d="M4 11.500L12 4.500l8 7M6 10v8.500a1 1 0 0 0 1 1h3.500v-5h3v5H17a1 1 0 0 0 1-1V10"/>',album:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',find:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',learn:'<path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/>',test:'<circle cx="12" cy="12" r="8.500"/><path d="M8.500 12.200l2.500 2.500 4.700-5.200"/>',back:'<path d="M15 5l-7 7 7 7"/>',go:'<path d="M9 5l7 7-7 7"/>'};
 const KEY="ped42",H=36e5,DAY=864e5,app=document.getElementById("app"),dock=document.getElementById("dock");
 let framed=true;try{framed=self!==top}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -200,8 +253,8 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 const today=(t=Date.now())=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12).getTime()};
 const get=n=>D[n-1],tilt=n=>n*37%23-11;
 // p: рівень і час повторення; w: помилки; notes: нотатки; sess: незакінчене заняття.
-let S={p:{},w:{},notes:{},sess:null,exam:0,day:0,fresh:[]},canStore=true;
-let U={phase:"read",hints:0,sess:null,test:null,tick:0,find:"",tab:0,at:"",sc:{}};
+let S={p:{},w:{},notes:{},sess:null,test:null,size:10,exam:0,day:0,fresh:[]},canStore=true;
+let U={phase:"read",open:[],sess:null,tick:0,find:"",tab:0,sc:{},last:{}};
 
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false}};
 const lv=n=>S.p[n]?.l||0,state=n=>Math.min(3,lv(n));
@@ -235,11 +288,26 @@ function island(n){
   islT=setTimeout(()=>document.querySelector(".isl")?.remove(),2000);
 }
 
-const tabs=cur=>{dock.innerHTML=`<nav class="bar glass" aria-label="Розділи">${[["album","Альбом","home"],["find","Питання","list"],["learn","Вчити"],["test","Тест"]].map(([k,t,h])=>h?`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${ic(I[k])}${t}</a>`:`<button data-a="${k}" ${cur===k?'aria-current="page"':""}>${ic(I[k])}${t}</button>`).join("")}</nav>`};
-const bottom=h=>{dock.innerHTML=`<div class="bar dock glass">${h}</div>`};
-const topbar=(r,to="home")=>`<div class="top"><a class="glass" href="#${to}" aria-label="Назад">${ic(I.back)}</a><span class="glass">${r}</span></div>`;
+// Панель створюється один раз: вміст сторінок змінюється, вкладки лишаються на місці.
+const TABS=[["home","Головна","home"],["find","Питання","list"],["learn","Вчити","learn"],["test","Тест","test"]];
+dock.innerHTML=`<div class="bar glass"><div class="act"><div><div class="in"></div></div></div><nav class="tabs" aria-label="Розділи"><span class="pill"></span>${TABS.map(([k,t],i)=>`<button data-a="tabto" data-v="${i}">${ic(I[k])}${t}</button>`).join("")}</nav></div>`;
+const bar=dock.firstChild,act=bar.querySelector(".act"),actIn=act.querySelector(".in"),pill=bar.querySelector(".pill");
+try{new ResizeObserver(()=>document.documentElement.style.setProperty("--bar",bar.offsetHeight+"px")).observe(bar)}catch(e){document.documentElement.style.setProperty("--bar","150px")}
+let pend="";
+const bottom=h=>{pend=h};
+function setBar(i){
+  if(pend)actIn.innerHTML=pend;
+  act.classList.toggle("on",!!pend);
+  if(U.t!==i){pill.classList.remove("mv");void pill.offsetWidth;if(U.t!==undefined)pill.classList.add("mv")}
+  U.t=i;document.documentElement.style.setProperty("--tab",i);
+  bar.querySelectorAll(".tabs button").forEach((b,k)=>k===i?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+}
+const topbar=(to,name,right)=>`<div class="top"><a class="glass" href="#${to}">${ic(I.back)}${name}</a>${right||""}</div>`;
+const cnt=t=>`<span class="glass cnt">${t}</span>`;
 const qhead=(b,t)=>`<div class="qh"><h1 class="q" tabindex="-1">${t}</h1>${stk(b)}</div>`;
+const big=t=>`<h1 tabindex="-1" style="margin:18px 0 18px">${t}</h1>`;
 const rows=(xs,sub)=>`<ul class="list card">${xs.map(x=>`<li><a href="#q-${x.n}"><span class="n">${x.n}</span><span>${esc(x.t)}${sub?`<small>${esc(sub(x))}</small>`:""}</span><span class="tag t${state(x.n)}">${state(x.n)?NAMES[state(x.n)].toLowerCase():""}</span>${ic(I.go)}</a></li>`).join("")}</ul>`;
+const prog=v=>`<div class="prog" aria-hidden="true"><i style="width:${Math.round(v*100)}%"></i></div>`;
 
 const full=x=>`
 <p class="main card">${esc(x.m)}</p>
@@ -254,90 +322,101 @@ ${x.note?`<div class="warn card box"><b>Зверни увагу</b>${esc(x.note)
 <div class="card"><textarea id="note" data-n="${x.n}" maxlength="600" aria-labelledby="nl" placeholder="Що незрозуміло, що запитати, як запам’яталося тобі">${esc(S.notes[x.n]||"")}</textarea></div>
 <h2>Звідки відповідь</h2><p class="mut sm">${esc(x.src)}</p>`;
 
+function todayCard(){
+  const L=live(),P=plan(),t=P.due.length+P.fresh.length;
+  if(L)return`<div class="go card"><b class="t">Заняття триває</b><p class="mut">Далі: ${esc(get(L.q[0]).t)}. Лишилося ${nq(L.q.length)}.</p><button class="btn pri" data-a="study">Продовжити</button></div>`;
+  if(t)return`<div class="go card"><b class="t">На сьогодні</b><div class="pair">${P.fresh.length?`<div><strong>${P.fresh.length}</strong>${pl(P.fresh.length,"нове","нові","нових")}</div>`:""}${P.due.length?`<div><strong>${P.due.length}</strong>повторити</div>`:""}</div><button class="btn pri" data-a="study">Почати вчити</button></div>`;
+  return`<div class="go card"><b class="t">План на сьогодні виконано</b><p class="mut">Можна зупинитися або взяти трохи більше.</p><button class="btn pri" data-a="${P.un.length?"more":"study"}">${P.un.length?`Ще ${nq(Math.min(3,P.un.length))}`:"Повторити найслабші"}</button></div>`;
+}
 function home(){
   const c=[0,0,0,0];D.forEach(x=>c[state(x.n)]++);
-  const P=plan(),L=live(),t=P.due.length+P.fresh.length,d=daysLeft(),k=c[3],C=2*Math.PI*44,hd=hard();
+  const d=daysLeft(),k=c[3],C=2*Math.PI*44,hd=hard();
   app.innerHTML=`<header class="hero"><h1 tabindex="-1">Педагогіка</h1><p>42 питання до екзамену</p>${[2,8,7,3].map(b=>stk(b)).join("")}
 <div class="wid"><div class="glass"><div class="ring"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="#76768029" stroke-width="12"/><circle cx="52" cy="52" r="44" fill="none" stroke="#0a74f0" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-k/42)}" ${k?"":'opacity="0"'}/></svg><b>${k}</b></div><span>${k===42?"Знаєш усі!":"знаєш із 42"}</span></div>
 <div class="glass"><output class="num">${d}</output><span>${pl(d,"день","дні","днів")} до екзамену</span><div class="step" role="group" aria-label="Скільки днів до екзамену"><button data-a="day" data-v="-1" aria-label="Менше днів">−</button><button data-a="day" data-v="1" aria-label="Більше днів">+</button></div></div></div></header>
-<div class="stack">
-<button class="btn pri" data-a="learn">${L?`Продовжити, лишилося ${L.q.length}`:t?`Вчити сьогодні: ${nq(t)}`:P.un.length?"Вивчити ще 3 питання":"Повторити найслабші"}</button>
-${!L&&!t?`<p class="mut sm" style="margin:0;text-align:center">План на сьогодні виконано.</p>`:""}
-${c[0]===42?`<ol class="how card"><li>Прочитай відповідь.</li><li>Сховай її та розкажи вголос.</li><li>Познач, як вийшло. За «Знаю» в альбомі з’явиться наліпка.</li></ol>`:""}
-<section class="album card"><p class="ah"><b>Альбом</b><span>${k===42?"зібрано весь":"торкнися номера"}</span></p>
+<div class="stack">${todayCard()}
+<section class="album card"><p class="ah"><b>Альбом наліпок</b><span>${k} з 42</span></p>
 <nav class="grid" aria-label="Усі питання">${D.map(x=>{const s=state(x.n);return`<a class="cell c${x.b} s${s}" href="#q-${x.n}" aria-label="Питання ${x.n}: ${esc(x.t)}. ${NAMES[s]}">${s>1?stk(x.b,s===3?tilt(x.n):0):""}<span>${x.n}</span></a>`}).join("")}</nav>
-<ul class="leg"><li>нові <b>${c[0]}</b></li><li>ще ні <b>${c[1]}</b></li><li>майже <b>${c[2]}</b></li><li>знаю <b>${c[3]}</b></li></ul></section>
-<button class="btn" data-a="ticket">Випадковий білет, як на екзамені</button></div>
-${hd.length?`<h2>Складні для тебе</h2>${rows(hd.slice(0,5))}${hd.length>5?`<button class="lnk" data-a="hard">Показати всі ${hd.length}</button>`:""}`:""}
-<h2>Пам’ять</h2><div class="card box sm">${canStore?`<p>Сайт пам’ятає відповіді, складні питання, нотатки й місце, де ти зупинилася. Усе лежить на цьому телефоні, тому відкривай сайт завжди в одному браузері.</p>${framed?"":`<p>Щоб перенести прогрес на інший телефон, надішли собі посилання і відкрий його там.</p><button class="btn" data-a="share">Посилання з прогресом</button><p id="sh" role="status" style="margin:10px 0 0"></p>`}`:`<p>Браузер не дозволяє зберігати прогрес. Вийди з приватного режиму або відкрий сайт у Safari.</p>`}</div>
-<h2>Звідки відповіді</h2><p class="mut sm">Лекції курсу, підручники Волкової, Лозової і Троцка, Савченко, Решетняка та чинні документи МОН і уряду (перевірено в грудні 2026). Деякі норми в підручниках застаріли. Там подано чинні й стоїть позначка «Зверни увагу».</p>`;
-  tabs("home");
+<ul class="leg"><li><i class="l0"></i>нове</li><li><i class="l1"></i>ще ні</li><li><i class="l2"><svg class="st"><use href="#s2"/></svg></i>майже</li><li><i><svg class="st"><use href="#s2"/></svg></i>знаю</li></ul></section></div>
+${hd.length?`<h2>Складні для тебе</h2>${rows(hd.slice(0,5))}<div style="margin-top:12px"><button class="btn" data-a="drill">Повчити ${hd.length>1?"їх":"його"} зараз</button></div>`:""}
+<div style="margin-top:32px"><details class="card"><summary>Перенести прогрес на інший телефон ${ic(I.go)}</summary>${canStore?`<p>Відповіді, помилки й нотатки зберігаються на цьому телефоні, у цьому браузері.</p>${framed?"":`<p>Надішли собі посилання і відкрий його на іншому телефоні.</p><button class="btn" data-a="share">Надіслати посилання</button><p id="sh" role="status" style="margin:10px 0 16px"></p>`}`:`<p>Браузер не дозволяє зберігати прогрес. Вийди з приватного режиму або відкрий сайт у Safari.</p>`}</details>
+<details class="card"><summary>Звідки відповіді ${ic(I.go)}</summary><p>Лекції курсу, підручники Волкової, Лозової і Троцка, Савченко, Решетняка та чинні документи МОН і уряду (перевірено в грудні 2026). Деякі норми в підручниках застаріли. Там подано чинні й стоїть позначка «Зверни увагу».</p></details></div>`;
 }
 function list(){
   app.innerHTML=`<h1 tabindex="-1" style="margin:18px 0 14px">Питання</h1>
-<div class="find">${ic(I.find)}<input id="find" type="search" autocomplete="off" placeholder="Наприклад, Коменський" aria-label="Пошук у питаннях і відповідях" value="${esc(U.find)}"></div>
+<div class="find">${ic(I.find)}<input id="find" type="search" autocomplete="off" placeholder="Знайти слово або тему" aria-label="Пошук у питаннях і відповідях" value="${esc(U.find)}"></div>
 <div class="seg" role="group" aria-label="Які питання показати">${["Усі","Складні","Нотатки"].map((t,i)=>`<button data-a="tab" data-v="${i}" aria-pressed="${U.tab===i}">${t}</button>`).join("")}</div><div id="found"></div>`;
-  fill();tabs("list");
+  fill();
 }
 function fill(){
   const f=U.find.trim().toLowerCase().replace(/['`ʼ]/g,"’"),src=U.tab===1?hard():U.tab===2?D.filter(x=>S.notes[x.n]):D;
   const hit=src.filter(x=>!f||[x.n,x.t,x.q,x.m,x.a.flat().join(" "),S.notes[x.n]||""].join(" ").toLowerCase().includes(f));
-  document.getElementById("found").innerHTML=!hit.length?`<p class="mut" style="margin-top:22px">${f?"Нічого не знайдено. Спробуй коротше слово.":U.tab===1?"Тут з’являться питання, у яких були помилки або позначка «Ще ні» чи «Майже».":"Тут з’являться питання, до яких є твоя нотатка. Поле для неї стоїть під кожною відповіддю."}</p>`
-  :U.tab?`<div style="margin-top:18px">${rows(hit,U.tab===2?x=>S.notes[x.n]:0)}</div>`
+  document.getElementById("found").innerHTML=!hit.length?`<p class="mut" style="margin-top:22px">${f?"Нічого не знайдено. Спробуй коротше слово.":U.tab===1?"Складних питань поки немає. Сюди потрапляють ті, де була помилка або оцінка «Ще ні» чи «Майже».":"Нотаток поки немає. Їх можна писати під кожною відповіддю."}</p>`
+  :U.tab?`<div style="margin-top:18px">${rows(hit,U.tab===2?x=>S.notes[x.n]:0)}</div>${U.tab===1&&!f?`<div style="margin-top:12px"><button class="btn pri" data-a="drill">Повчити складні</button></div>`:""}`
   :B.map((b,i)=>{const r=hit.filter(x=>x.b===i+1);return r.length?`<h2 class="sec">${stk(i+1)}${b}</h2>${rows(r)}`:""}).join("");
 }
 
+const steps=ph=>`<div class="steps" role="group" aria-label="Кроки">${[["read","Прочитай"],["tell","Розкажи"],["check","Оціни"]].map(([k,t],i,a)=>{const at=a.findIndex(s=>s[0]===ph);return`<button data-a="phase" data-v="${i}" class="${i===at?"on":i<at?"was":""}" ${i===at?'aria-current="step"':""}>${t}</button>`}).join("")}</div>`;
+const when=(n,g,again)=>g===0?again?"ще раз зараз":"ще сьогодні":g===1?"за 4 години":lv(n)<3?"завтра":lv(n)===3?"за 3 дні":"за тиждень";
 function card(n,mode){
-  const x=get(n),label=mode==="learn"?`Лишилося ${U.sess.q.length}`:mode==="ticket"?"Білет":`${n} з 42`;
-  const head=`<div class="c${x.b}">`+topbar(label,mode==="q"&&U.from==="list"?"list":"home")+qhead(x.b,esc(x.q));
-  if(U.phase==="tell"){
-    app.innerHTML=head+`<p>Розкажи вголос, своїми словами. Забулося? Відкрий підказку.</p>
-<dl class="ans card" aria-live="polite">${x.a.map(([k],i)=>i<U.hints?`<div><dt>${esc(k)}</dt></div>`:`<div class="hid" aria-hidden="true" style="--w:${35+(i*29+n*13)%50}%"><dt></dt></div>`).join("")}</dl></div>`;
-    bottom(`<div><button class="btn" data-a="hint" ${U.hints>=x.a.length?"disabled":""}>Підказка ${Math.min(U.hints+1,x.a.length)}/${x.a.length}</button><button class="btn pri" data-a="show">Відповідь</button></div>`);
+  const x=get(n),S0=mode==="study",ph=U.phase;
+  const nav=mode==="q"?`<div class="glass nav"><a class="nav-b ${n<2?"off":""}" href="#q-${Math.max(1,n-1)}" aria-label="Попереднє питання" ${n<2?'tabindex="-1"':""}>${ic(I.back)}</a>${n} з 42<a class="nav-b ${n>41?"off":""}" href="#q-${Math.min(42,n+1)}" aria-label="Наступне питання" ${n>41?'tabindex="-1"':""}>${ic(I.go)}</a></div>`:cnt(S0?`Лишилося ${U.sess.q.length}`:"Білет");
+  const head=`<div class="c${x.b}">`+topbar(...(mode==="q"?U.from==="list"?["list","Питання"]:["home","Головна"]:S0?["learn","Вчити"]:["test","Тест"]),nav)+(S0?prog(U.sess.done/(U.sess.done+U.sess.q.length)):"")+(mode!=="q"||ph!=="read"?steps(ph):"")+qhead(x.b,esc(x.q));
+  if(ph==="tell"){
+    app.innerHTML=head+`<p>Розкажи вголос. Якщо забулося, торкнися розмитого рядка.</p>
+<div class="ans card">${x.a.map(([k],i)=>`<div class="k"><button class="key ${U.open.includes(i)?"":"hid"}" data-a="peek" data-v="${i}" ${U.open.includes(i)?"":`aria-label="Відкрити підказку ${i+1}"`}>${esc(k)}</button></div>`).join("")}</div></div>`;
+    bottom(`<button class="btn pri" data-a="phase" data-v="2">Розповіла, показати відповідь</button>`);
     return;
   }
-  const near=mode==="q"?[n-1,n+1].filter(k=>k>0&&k<43).map(get):[];
-  app.innerHTML=head+full(x)+(near.length?`<h2>Поруч</h2>${rows(near)}`:"")+"</div>";
-  bottom(U.phase==="check"?`<p>Чи вдалося розповісти?</p><div><button class="btn" data-a="grade" data-v="0">Ще ні</button><button class="btn" data-a="grade" data-v="1">Майже</button><button class="btn pri" data-a="grade" data-v="2">Знаю</button></div>`:`<div><button class="btn pri" data-a="tell">Сховати й розповісти</button></div>`);
+  app.innerHTML=head+full(x)+"</div>";
+  bottom(ph==="check"?`<p>Як вийшло розповісти?</p><div class="row">${["Ще ні","Майже","Знаю"].map((t,g)=>`<button class="btn ${g===2?"pri":""}" data-a="grade" data-v="${g}">${t}<small>${when(n,g,S0)}</small></button>`).join("")}</div>`:`<button class="btn pri" data-a="phase" data-v="1">${mode==="q"?"Перевірити себе":"Прочитала, тепер розкажу"}</button>`);
 }
 
-const keep=()=>{S.sess=U.sess&&U.sess.q.length?{q:U.sess.q,got:U.sess.got,day:today()}:null;save()};
-function startSess(q){U.sess={q,got:[]};U.phase=lv(q[0])?"tell":"read";U.hints=0;keep()}
+const keep=()=>{S.sess=U.sess&&U.sess.q.length?{q:U.sess.q,got:U.sess.got,done:U.sess.done,day:today()}:null;save()};
+const fresh=q=>{U.phase=q&&!lv(q)?"read":"tell";U.open=[]};
+function startSess(q){U.sess={q,got:[],done:0};fresh(q[0]);keep()}
+function ensure(){
+  if(U.sess?.q.length)return;
+  const L=live();
+  if(L){U.sess={q:[...L.q],got:[...L.got],done:L.done||0};fresh(L.q[0]);return}
+  const P=plan();let q=[...P.due,...P.fresh];
+  if(!q.length)q=P.un.length?P.un.slice(0,3):D.map(x=>x.n).sort((a,b)=>S.p[a].l-S.p[b].l||S.p[a].d-S.p[b].d).slice(0,5);
+  startSess(q);
+}
 function learn(){
-  if(!U.sess){
-    const L=live();
-    if(L){U.sess={q:[...L.q],got:[...L.got]};U.phase=lv(L.q[0])?"tell":"read";U.hints=0}
-    else{
-      const P=plan();let q=[...P.due,...P.fresh];
-      if(!q.length)q=P.un.length?P.un.slice(0,3):D.map(x=>x.n).sort((a,b)=>S.p[a].l-S.p[b].l||S.p[a].d-S.p[b].d).slice(0,5);
-      startSess(q);
-    }
+  const L=live(),P=plan(),q=L?L.q:[...P.due,...P.fresh];
+  app.innerHTML=big("Вчити")+todayCard()+(q.length?`<h2>${L?"Лишилося в занятті":"Що сьогодні вчити"}</h2>${rows([...new Set(q)].map(get))}`:"");
+}
+function study(){
+  if(U.sess&&!U.sess.q.length){
+    const k=D.filter(x=>state(x.n)===3).length,got=U.sess.got,P=plan();
+    app.innerHTML=big("Заняття завершено")+`<div class="go card"><p class="big">${k} з 42</p><p class="mut">${got.length?"Нові наліпки в альбомі:":"Стільки питань ти вже знаєш."}</p>${got.length?`<div class="haul">${got.map(n=>stk(get(n).b,tilt(n))).join("")}</div>`:""}<div class="stack"><button class="btn pri" data-a="quiz">Перевірити себе тестом</button>${P.un.length?`<button class="btn" data-a="more">Вивчити ще ${nq(Math.min(3,P.un.length))}</button>`:""}</div></div>`;
+    return;
   }
-  if(!U.sess.q.length){
-    const k=D.filter(x=>state(x.n)===3).length,P=plan(),got=U.sess.got;
-    app.innerHTML=`<h1 tabindex="-1" style="margin:18px 0 20px">На зараз готово</h1><div class="card box" style="margin-bottom:12px"><p class="big">${k} з 42</p><p class="mut">${got.length?"Нові наліпки:":"Стільки наліпок уже в альбомі."}</p>${got.length?`<div class="haul">${got.map(n=>stk(get(n).b,tilt(n))).join("")}</div>`:""}<p>Завтра сайт сам підкаже, що повторити.</p></div>
-<div class="stack">${P.un.length?`<button class="btn pri" data-a="more">Вивчити ще 3 питання</button>`:""}<button class="btn" data-a="test">Перевірити себе тестом</button></div>`;
-    tabs("learn");return;
-  }
-  card(U.sess.q[0],"learn");
+  ensure();card(U.sess.q[0],"study");
 }
 
 function newTest(){
   const w=n=>[1.5,0,1,3][state(n)]-Math.min(2,S.w[n]||0)*.5;
-  U.test={i:0,ok:0,bad:[],pick:null,qs:shuf(shuf(D).sort((a,b)=>w(a.n)-w(b.n)).slice(0,10)).map(x=>({n:x.n,o:shuf([1,2,3,4])}))};
+  S.test={i:0,ok:0,bad:[],pick:null,qs:shuf(shuf(D).sort((a,b)=>w(a.n)-w(b.n)).slice(0,S.size)).map(x=>({n:x.n,o:shuf([1,2,3,4])}))};save();
 }
+const midTest=()=>S.test&&S.test.i<S.test.qs.length&&(S.test.i||S.test.pick!==null);
 function test(){
-  if(!U.test)newTest();
-  const T=U.test;
+  const T=S.test,mid=midTest(),end=T&&T.i>=T.qs.length;
+  app.innerHTML=big("Тест")+`<div class="stack"><div class="go card"><b class="t">Швидкий тест</b>${mid?`<p class="mut">Зупинка на питанні ${T.i+1} з ${T.qs.length}.</p><button class="btn pri" data-a="resume">Продовжити тест</button><button class="lnk" data-a="quiz">Почати новий</button>`:`<p class="mut">Вибери одну відповідь із чотирьох.${end?` Минулого разу: ${T.ok} з ${T.qs.length}.`:""}</p><div class="seg" role="group" aria-label="Скільки питань">${[5,10,20].map(n=>`<button data-a="size" data-v="${n}" aria-pressed="${S.size===n}">${n} питань</button>`).join("")}</div><button class="btn pri" data-a="quiz">Почати тест</button>`}</div>
+<div class="go card tk">${stk(6)}<b class="t">Білет</b><p class="mut">Випаде одне питання, як на екзамені. Розкажи його вголос.</p><button class="btn" data-a="ticket">Витягнути білет</button></div></div>`;
+}
+function quiz(){
+  if(!S.test)newTest();
+  const T=S.test;
   if(T.i>=T.qs.length){
-    app.innerHTML=`<h1 tabindex="-1" style="margin:18px 0 20px">Результат тесту</h1><div class="card box"><p class="big">${T.ok} з ${T.qs.length}</p><p class="mut">${T.bad.length?"Помилки додано до складних питань.":"Усе правильно."}</p></div>${T.bad.length?`<h2>Варто повторити</h2>${rows(T.bad.map(get))}`:""}<div class="stack" style="margin-top:20px"><button class="btn pri" data-a="test">Ще один тест</button></div>`;
-    tabs("test");return;
+    app.innerHTML=big("Результат")+`<div class="go card"><p class="big">${T.ok} з ${T.qs.length}</p><p class="mut">${T.bad.length?"Помилки додано до складних питань.":"Усе правильно."}</p><div class="stack">${T.bad.length?`<button class="btn pri" data-a="fix">Повчити помилки</button>`:""}<button class="btn ${T.bad.length?"":"pri"}" data-a="quiz">Новий тест</button></div></div>${T.bad.length?`<h2>Де були помилки</h2>${rows(T.bad.map(get))}`:""}`;
+    return;
   }
   const {n,o}=T.qs[T.i],x=get(n),done=T.pick!==null;
-  app.innerHTML=`<div class="c${x.b}">`+topbar(`${T.i+1} з ${T.qs.length}`)+qhead(x.b,esc(x.c[0]))+`<div class="opts">${o.map(k=>`<button class="opt card ${done?k===1?"good":k===T.pick?"bad":"":""}" data-a="pick" data-v="${k}" ${done?"disabled":""}>${esc(x.c[k])}</button>`).join("")}</div>
-<div aria-live="polite">${done?`<div class="card box"><p><b>${T.pick===1?"Правильно.":"Неправильно. Правильна відповідь: "+esc(x.c[1])+"."}</b></p><p>${esc(x.m)}</p><a class="lnk" href="#q-${n}">Відкрити питання ${n}</a></div>`:""}</div></div>`;
-  dock.innerHTML="";
-  if(done)bottom(`<div><button class="btn pri" data-a="next">${T.i+1<T.qs.length?"Далі":"Результат"}</button></div>`);
+  app.innerHTML=`<div class="c${x.b}">`+topbar("test","Тест",cnt(`${T.i+1} з ${T.qs.length}`))+prog((T.i+(done?1:0))/T.qs.length)+qhead(x.b,esc(x.c[0]))+`<div class="opts">${o.map(k=>`<button class="opt card ${done?k===1?"good":k===T.pick?"bad":"":""}" data-a="pick" data-v="${k}" ${done?"disabled":""}>${esc(x.c[k])}</button>`).join("")}</div>
+<div aria-live="polite">${done?`<div class="card box"><p><b>${T.pick===1?"Правильно.":"Неправильно. Правильна відповідь зелена."}</b></p><p>${esc(x.m)}</p></div>`:""}</div></div>`;
+  if(done)bottom(`<button class="btn pri" data-a="next">${T.i+1<T.qs.length?"Наступне питання":"Показати результат"}</button>`);
 }
 
 // Прогрес у посиланні: частина після # не надсилається на сервер.
@@ -356,48 +435,77 @@ function move(c){
   const r=unpack(c);U.in=r;
   const k=r&&Object.values(r.p).filter(v=>v.l>2).length;
   app.innerHTML=`<h1 tabindex="-1" style="margin:18px 0 20px">Перенести прогрес</h1><div class="card box">${r?`<p>У посиланні: ${k} ${pl(k,"наліпка","наліпки","наліпок")}, нотаток ${Object.keys(r.t).length}.</p><p>Те, що вже вивчено на цьому телефоні, не зникне.</p><button class="btn pri" data-a="merge">Додати на цей телефон</button>`:`<p>Посилання неповне. Скопіюй його ще раз цілком і відкрий знову.</p><a class="btn pri" href="#home">До альбому</a>`}</div>`;
-  tabs("");
 }
 
-function render(top){
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+// Старий вміст переїжджає в окремий шар і згасає, поки новий з'їжджається з боку вкладки.
+function leave(dir){
+  document.querySelector(".ghost")?.remove();
+  if(!dir||calm.matches||!app.animate)return;
+  const g=document.createElement("div"),i=document.createElement("div"),r=app.getBoundingClientRect();
+  g.className="ghost";g.inert=true;g.setAttribute("aria-hidden","true");i.className="pg";
+  i.style.cssText=`top:${r.top}px;left:${r.left}px;width:${r.width}px;margin:0;max-width:none`;
+  i.append(...app.childNodes);g.append(i);app.after(g);
+  i.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${-34*dir}px) scale(.985)`}],{duration:110,easing:"ease-out",fill:"forwards"});
+  setTimeout(()=>g.remove(),130);
+}
+function enter(dir){
+  if(!dir||calm.matches||!app.animate)return;
+  app.getAnimations().forEach(a=>a.cancel());
+  app.animate([{opacity:0,transform:`translateX(${54*dir}px) scale(.985)`},{opacity:1,transform:"none"}],{duration:420,delay:85,easing:"cubic-bezier(.16,.9,.24,1)",fill:"backwards"});
+}
+function render(top,force){
   const h=location.hash.slice(1),m=h.match(/^q-(\d+)$/),n=m&&+m[1];
   if(U.at==="home"||U.at==="list")U.sc[U.at]=scrollY;
-  const at=n>=1&&n<=42?"q":/^m-/.test(h)?"m":["learn","ticket","test","list"].includes(h)?h:"home";
+  const at=n>=1&&n<=42?"q":/^m-/.test(h)?"m":["learn","study","ticket","test","quiz","list"].includes(h)?h:"home";
   if(at==="list"||at==="home")U.from=at;
+  const tab={home:0,m:0,list:1,learn:2,study:2,test:3,quiz:3,ticket:3}[at]??(U.from==="list"?1:0);
+  if(tab>1)U.last[tab]=at;
+  const pos=tab*100+(at==="q"?1+n/50:["study","quiz","ticket"].includes(at)?1:0);
+  const dir=U.at&&top?force||Math.sign(pos-U.pos)||1:0;
+  pend="";leave(dir);
   if(at==="q")card(n,"q");
   else if(at==="m")move(h.slice(2));
-  else if(at==="learn")learn();
   else if(at==="ticket"){if(!U.tick)nextTicket();card(U.tick,"ticket")}
-  else if(at==="test")test();
-  else if(at==="list")list();
-  else home();
-  app.classList.toggle("tall",U.phase==="check"&&!!dock.querySelector(".dock p"));
+  else ({home,list,learn,study,test,quiz})[at]();
+  setBar(tab);
   if(top){scrollTo(0,at!==U.at&&(at==="home"||at==="list")?U.sc[at]||0:0);app.querySelector("h1")?.focus({preventScroll:true})}
-  U.at=at;
+  enter(dir);
+  U.at=at;U.pos=pos;
 }
-const nextTicket=()=>{let k;do k=1+Math.floor(Math.random()*42);while(k===U.tick);U.tick=k;U.phase="tell";U.hints=0};
+const nextTicket=()=>{let k;do k=1+Math.floor(Math.random()*42);while(k===U.tick);U.tick=k;U.phase="tell";U.open=[]};
 
 const A={
+  tabto(i){
+    const root=TABS[i][2];
+    // Незакінчене заняття чи тест чекає там, де його залишили; повторний дотик веде на початок вкладки.
+    let to=U.t!==i&&i>1&&U.last[i]||root;
+    if(to==="study"&&!live()||to==="quiz"&&!midTest())to=root;
+    if(U.t===i&&U.at===root)scrollTo({top:0,behavior:calm.matches?"auto":"smooth"});
+    else{if(U.t===i)U.sc[root]=0;go(to)}
+  },
   day(v){S.exam=today()+Math.min(60,Math.max(1,daysLeft()+v))*DAY;save();render();app.querySelector(`[data-a=day][data-v="${v}"]`)?.focus({preventScroll:true})},
-  learn(){U.sess=null;go("learn")},
-  more(){startSess(D.filter(x=>!lv(x.n)).map(x=>x.n).slice(0,3));render(true)},
+  study(){U.sess=null;ensure();go("study")},
+  more(){startSess(D.filter(x=>!lv(x.n)).map(x=>x.n).slice(0,3));go("study")},
+  drill(){startSess(hard().map(x=>x.n).slice(0,10));go("study")},
+  fix(){startSess([...new Set(S.test.bad)]);go("study")},
   ticket(){nextTicket();go("ticket")},
-  test(){newTest();go("test")},
-  hard(){U.tab=1;U.find="";U.sc.list=0;go("list")},
+  quiz(){newTest();go("quiz")},
+  resume(){go("quiz")},
+  size(v){S.size=v;save();render();app.querySelector(`[data-a=size][data-v="${v}"]`)?.focus({preventScroll:true})},
   tab(v){U.tab=v;list();app.querySelector(`[data-a=tab][data-v="${v}"]`)?.focus({preventScroll:true})},
-  tell(){U.phase="tell";U.hints=0;render(true)},
-  hint(){U.hints++;render();dock.querySelector("[data-a=hint]:not(:disabled),[data-a=show]")?.focus({preventScroll:true})},
-  show(){U.phase="check";render(true)},
+  phase(i){const P=["read","tell","check"],was=P.indexOf(U.phase);if(i===was)return;if(i===1)U.open=[];U.phase=P[i];render(true,i>was?1:-1)},
+  peek(i){if(U.open.includes(i))return;U.open.push(i);const b=app.querySelector(`[data-a=peek][data-v="${i}"]`);b.classList.remove("hid");b.removeAttribute("aria-label")},
   grade(g){
     const h=location.hash;
-    if(h==="#learn"){
-      const n=U.sess.q.shift();grade(n,g);if(g===0)U.sess.q.push(n);keep();
-      const k=U.sess.q[0];U.phase=k&&!lv(k)?"read":"tell";U.hints=0;render(true);
-    }else if(h==="#ticket"){U.sess=null;grade(U.tick,g);nextTicket();render(true)}
-    else{U.sess=null;grade(+h.slice(3),g);U.phase="read";U.sc.home=0;go("home")}
+    if(h==="#study"){
+      const n=U.sess.q.shift();grade(n,g);if(g===0)U.sess.q.push(n);else U.sess.done++;keep();
+      fresh(U.sess.q[0]);render(true,1);
+    }else if(h==="#ticket"){U.sess=null;grade(U.tick,g);nextTicket();render(true,1)}
+    else{U.sess=null;grade(+h.slice(3),g);U.phase="read";go(U.from||"home")}
   },
-  pick(v){const T=U.test,n=T.qs[T.i].n;T.pick=v;if(v===1)T.ok++;else{T.bad.push(n);miss(n);if(lv(n)>1)S.p[n]={l:2,d:Date.now()};save()}render();dock.querySelector("button")?.focus({preventScroll:true})},
-  next(){U.test.i++;U.test.pick=null;render(true)},
+  pick(v){const T=S.test,n=T.qs[T.i].n;T.pick=v;if(v===1)T.ok++;else{T.bad.push(n);miss(n);if(lv(n)>1)S.p[n]={l:2,d:Date.now()}}save();render();actIn.querySelector("button")?.focus({preventScroll:true})},
+  next(){S.test.i++;S.test.pick=null;save();render(true,1)},
   async share(){
     const url=location.href.split("#")[0]+"#m-"+pack(),say=t=>{const e=document.getElementById("sh");if(e)e.innerHTML=t};
     if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:"Педагогіка: мій прогрес",url});return}catch(e){if(e.name==="AbortError")return}}
@@ -419,14 +527,14 @@ document.addEventListener("input",e=>{
   if(t.id==="find"){U.find=t.value;fill()}
   if(t.id==="note"){if(t.value.trim())S.notes[t.dataset.n]=t.value;else delete S.notes[t.dataset.n];save()}
 });
-addEventListener("hashchange",()=>{if(/^#q-/.test(location.hash)){U.phase="read";U.hints=0}render(true)});
+addEventListener("hashchange",()=>{if(/^#q-/.test(location.hash)){U.phase="read";U.open=[]}render(true)});
 try{history.scrollRestoration="manual"}catch(e){}
 
 function start(data){
   let s=data?.S;
   if(!s)try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){canStore=false}
   if(s&&s.p)S={...S,...s};
-  if(data?.U)U={...U,...data.U};
+  if(data?.U)U={...U,...data.U,at:"",t:undefined};
   if(!S.exam)S.exam=today()+7*DAY;
   save();render();
 }
